@@ -143,10 +143,10 @@
     title.textContent = book.title || book.id;
 
     const meta = document.createElement('small');
-    const genres = getBookGenres(book).slice(0, 2).join(' • ');
+    const genres = getBookGenres(book).slice(0, 2).join(', ');
     meta.textContent = [book.author || 'Chưa rõ tác giả', genres]
       .filter(Boolean)
-      .join(' · ');
+      .join(' / ');
 
     const action = document.createElement('span');
     action.className = 'smart-search-result-action';
@@ -324,7 +324,8 @@
       renderFeaturedBook(featuredBooks[0]);
     }
 
-    if (featuredBooks.length < 2) {
+    // Chỉ giới thiệu một truyện, không tự chuyển slide.
+    if (featuredBooks.length > 0) {
       return;
     }
 
@@ -435,11 +436,13 @@
     const list = document.getElementById('readingDashboardList');
     const entries = getHomeProgressEntries();
 
-    if (!banner || !stats || !list) {
+    if (!stats || !list) {
       return;
     }
 
-    banner.hidden = entries.length === 0;
+    if (banner) {
+      banner.hidden = entries.length === 0;
+    }
     list.replaceChildren();
     stats.replaceChildren();
 
@@ -448,7 +451,7 @@
     }
 
     const latest = entries[0];
-    summary.textContent = `Gần nhất: ${latest.book.title} — Chương ${latest.progress.chapter}`;
+    if (summary) summary.textContent = `Gần nhất: ${latest.book.title} — Chương ${latest.progress.chapter}`;
 
     [
       ['Đang đọc', entries.length],
@@ -485,7 +488,7 @@
       const title = document.createElement('strong');
       title.textContent = book.title;
       const meta = document.createElement('small');
-      meta.textContent = `Chương ${chapter} • ${percent}% chương hiện tại`;
+      meta.textContent = `Chương ${chapter}, đã đọc ${percent}%`;
 
       const track = document.createElement('span');
       track.className = 'reading-dashboard-track';
@@ -632,7 +635,7 @@
       return;
     }
 
-    meta.content = root.dataset.theme === 'dark' ? '#080e19' : '#f5f2eb';
+    meta.content = root.dataset.theme === 'dark' ? '#1c1b19' : '#e9e8e3';
   }
 
   function setupThemeAndStatusToasts() {

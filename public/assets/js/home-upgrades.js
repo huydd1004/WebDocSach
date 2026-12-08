@@ -190,7 +190,7 @@
     document.getElementById('quickBookStatus').textContent = [
       book.status || 'Đang cập nhật',
       chapterCount ? `${chapterCount} chương` : ''
-    ].filter(Boolean).join(' • ');
+    ].filter(Boolean).join(', ');
     document.getElementById('quickBookAuthor').textContent = `Tác giả: ${book.author || 'Chưa cập nhật'}`;
     document.getElementById('quickBookDescription').textContent =
       book.description || 'Nội dung giới thiệu đang được cập nhật.';
@@ -205,7 +205,7 @@
 
     const read = document.getElementById('quickBookRead');
     read.href = `reader.html?book=${encodeURIComponent(book.id)}&chap=${chapter}`;
-    read.textContent = saved?.chapter ? `Đọc tiếp chương ${chapter}` : 'Đọc ngay';
+    read.textContent = saved?.chapter ? `Đọc tiếp chương ${chapter}` : 'Đọc chương 1';
     document.getElementById('quickBookDetail').href = `book.html?id=${encodeURIComponent(book.id)}`;
     openDialog(quickDialog);
   }
@@ -231,12 +231,12 @@
       hover.id = summaryId;
       hoverHeader.className = 'book-hover-summary-header';
       hoverKicker.className = 'book-hover-summary-kicker';
-      hoverKicker.textContent = 'Tóm tắt truyện';
+      hoverKicker.textContent = 'Tóm tắt';
       hoverText.textContent = book.description || 'Nội dung giới thiệu đang được cập nhật.';
       hoverMeta.textContent = [
         book.author,
         getChapterCount(book) ? `${getChapterCount(book)} chương` : ''
-      ].filter(Boolean).join(' • ');
+      ].filter(Boolean).join(', ');
 
       summaryToggle.type = 'button';
       summaryToggle.className = 'book-summary-toggle';

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f2eb">
-  <meta name="description" content="Thư viện truyện cá nhân với trải nghiệm đọc hiện đại, tiện nghi và dễ sử dụng.">
+  <meta name="theme-color" content="#e9e8e3">
+  <meta name="description" content="Đọc truyện linh dị, huyền huyễn miễn phí, lưu tiến độ trên mọi thiết bị.">
 
-  <title>Thư Viện Truyện — Khám phá câu chuyện tiếp theo</title>
+  <title>Thư Viện Truyện</title>
 
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-rounded.png?v=20261029-rounded-1">
   <link rel="apple-touch-icon" sizes="192x192" href="assets/images/app-icon-192.png?v=20261028-app-1">
@@ -14,10 +14,10 @@
 
   <script src="assets/js/theme.js"></script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261029-vietnamese-font-1">
-  <link rel="stylesheet" href="assets/css/theme.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=20261029-vietnamese-font-1">
-  <link rel="stylesheet" href="assets/css/home-upgrades.css?v=20261029-vietnamese-font-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/ink-base.css?v=20261208-ink-1">
+  <link rel="stylesheet" href="assets/css/ink-home.css?v=20261208-ink-1">
 </head>
 
 <body class="home-page home-v2">
@@ -32,12 +32,11 @@
 
         <span class="site-brand-copy">
           <strong>Thư Viện Truyện</strong>
-          <small>Đọc theo nhịp của bạn</small>
         </span>
       </a>
 
       <div class="header-search">
-        <span class="header-search-icon" aria-hidden="true">⌕</span>
+        <svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
 
         <label class="screen-reader-only" for="bookSearch">Tìm kiếm truyện</label>
 
@@ -58,7 +57,7 @@
           aria-label="Cài Thư Viện Truyện"
           title="Cài ứng dụng"
           hidden>
-          <span aria-hidden="true">⇩</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
         </button>
 
         <button
@@ -67,7 +66,7 @@
           type="button"
           aria-label="Sao lưu và khôi phục dữ liệu"
           title="Sao lưu & Khôi phục">
-          <span class="backup-icon" aria-hidden="true">💾</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"></path><path d="M4 7.5 12 11l8-3.5M12 11v9"></path></svg>
         </button>
 
         <button
@@ -92,20 +91,13 @@
         aria-labelledby="featuredTitle">
 
         <div class="featured-content">
-          <div class="featured-heading-row">
-            <p class="featured-label">
-              <span class="featured-label-dot" aria-hidden="true"></span>
-              TRUYỆN NỔI BẬT
-            </p>
-
-            <span class="featured-status">Đề xuất hôm nay</span>
-          </div>
+          <p class="featured-label">Truyện nổi bật</p>
 
           <h1 id="featuredTitle">Đang tải truyện...</h1>
 
           <p class="featured-author">
-            <span>Tác giả</span>
             <strong id="featuredAuthor">Đang cập nhật</strong>
+            <span id="featuredStatus" class="seal" hidden></span>
           </p>
 
           <div
@@ -139,129 +131,26 @@
               id="featuredReadButton"
               class="featured-read-button"
               href="#">
-              Đọc ngay
+              Đọc chương 1
             </a>
 
             <a
               id="featuredDetailButton"
               class="featured-detail-button"
               href="#">
-              Thông tin truyện
+              Xem mục lục
             </a>
           </div>
         </div>
 
         <div class="featured-visual">
-          <span
-            class="featured-cover-glow"
-            aria-hidden="true">
-          </span>
-
           <div class="featured-cover-frame">
             <img
               id="featuredCover"
               src="assets/images/Logo.png"
               alt="">
           </div>
-
-          <span class="featured-cover-caption">
-            Lựa chọn của thư viện
-          </span>
         </div>
-      </section>
-
-      <!-- Bảng theo dõi hành trình đọc -->
-      <section
-        id="readingDashboardBanner"
-        class="reading-dashboard-banner"
-        hidden>
-        <div class="reading-dashboard-copy">
-          <span class="reading-dashboard-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68"></path>
-              <path d="M4 4v4.68h4.68"></path>
-              <path d="M12 7.5V12l3 1.8"></path>
-            </svg>
-          </span>
-          <div>
-            <p>HÀNH TRÌNH ĐỌC</p>
-            <strong id="readingDashboardSummary">Tiếp tục câu chuyện gần nhất của bạn</strong>
-          </div>
-        </div>
-
-        <button
-          id="openReadingDashboard"
-          class="reading-dashboard-button"
-          type="button">
-          Xem tiến độ
-        </button>
-      </section>
-
-      <!-- Thống kê nhanh -->
-       <section
-        class="library-overview"
-        aria-label="Tổng quan thư viện">
-
-        <article class="overview-card">
-          <span class="overview-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h4v17H7a2.5 2.5 0 0 0-2.5 2V5.5Z"></path>
-              <path d="M19.5 5.5A2.5 2.5 0 0 0 17 3h-4v17h4a2.5 2.5 0 0 1 2.5 2V5.5Z"></path>
-            </svg>
-          </span>
-
-          <div>
-            <strong id="totalBooksStat">—</strong>
-            <span>Truyện trong thư viện</span>
-          </div>
-        </article>
-
-        <article class="overview-card">
-          <span class="overview-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <circle cx="12" cy="12" r="8.5"></circle>
-              <path d="M12 7.5V12l3 2"></path>
-              <path d="M8.5 2.9 7.4 5"></path>
-              <path d="m15.5 2.9 1.1 2.1"></path>
-            </svg>
-          </span>
-
-          <div>
-            <strong id="readingBooksStat">—</strong>
-            <span>Truyện đang đọc</span>
-          </div>
-        </article>
-
-        <article class="overview-card">
-          <span class="overview-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="M20.8 5.9a5.2 5.2 0 0 0-7.35 0L12 7.35l-1.45-1.46a5.2 5.2 0 0 0-7.35 7.36L12 22l8.8-8.75a5.2 5.2 0 0 0 0-7.36Z"></path>
-            </svg>
-          </span>
-
-          <div>
-            <strong id="favoriteBooksStat">—</strong>
-            <span>Truyện yêu thích</span>
-          </div>
-        </article>
-      </section>
-
-      <!-- Truyện vừa cập nhật -->
-      <section
-        id="recentUpdatesSection"
-        class="recent-updates-section"
-        aria-labelledby="recentUpdatesTitle"
-        hidden>
-        <div class="home-section-heading">
-          <div>
-            <p class="section-label">NỘI DUNG MỚI</p>
-            <h2 id="recentUpdatesTitle">Vừa cập nhật</h2>
-          </div>
-
-          <a class="section-text-link" href="#library">Xem thư viện</a>
-        </div>
-
-        <div id="recentUpdatesList" class="recent-updates-list"></div>
       </section>
 
       <!-- Danh sách đọc tiêp -->
@@ -273,7 +162,6 @@
 
         <div class="home-section-heading">
           <div>
-            <p class="section-label">TIẾP TỤC HÀNH TRÌNH</p>
             <h2 id="continueReadingTitle">Đọc tiếp</h2>
           </div>
 
@@ -291,35 +179,21 @@
         </div>
       </section>
 
-      <!-- Các kệ truyện được cá nhân hóa -->
-      <section id="smartShelvesSection" class="smart-shelves-section" aria-labelledby="smartShelvesTitle" hidden>
-        <div class="home-section-heading smart-shelves-heading">
+      <!-- Truyện vừa cập nhật -->
+      <section
+        id="recentUpdatesSection"
+        class="recent-updates-section"
+        aria-labelledby="recentUpdatesTitle"
+        hidden>
+        <div class="home-section-heading">
           <div>
-            <p class="section-label">GỢI Ý RIÊNG CHO BẠN</p>
-            <h2 id="smartShelvesTitle">Chọn truyện theo cảm hứng</h2>
+            <h2 id="recentUpdatesTitle">Vừa cập nhật</h2>
           </div>
 
-          <button id="randomBookButton" class="discover-random-button" type="button">
-            <span aria-hidden="true">✦</span> Hôm nay đọc gì?
-          </button>
+          <a class="section-text-link" href="#library">Xem tất cả</a>
         </div>
 
-        <div class="smart-shelf-grid">
-          <article class="smart-shelf-card">
-            <div class="smart-shelf-title"><span>✧</span><div><small>DÀNH CHO BẠN</small><h3>Có thể bạn sẽ thích</h3></div></div>
-            <div id="recommendationShelf" class="smart-shelf-books"></div>
-          </article>
-
-          <article class="smart-shelf-card">
-            <div class="smart-shelf-title"><span>↗</span><div><small>NỔI BẬT</small><h3>Đang được quan tâm</h3></div></div>
-            <div id="trendingShelf" class="smart-shelf-books"></div>
-          </article>
-
-          <article class="smart-shelf-card">
-            <div class="smart-shelf-title"><span>✓</span><div><small>ĐỌC TRỌN BỘ</small><h3>Truyện đã hoàn thành</h3></div></div>
-            <div id="completedShelf" class="smart-shelf-books"></div>
-          </article>
-        </div>
+        <div id="recentUpdatesList" class="recent-updates-list"></div>
       </section>
 
       <!-- Kho truyện -->
@@ -330,16 +204,11 @@
 
         <div class="library-heading">
           <div>
-            <p class="section-label">THƯ VIỆN CỦA BẠN</p>
-            <h2 id="libraryTitle">Khám phá kho truyện</h2>
-            <p class="library-subtitle">
-              Tìm câu chuyện phù hợp với tâm trạng của bạn hôm nay.
-            </p>
+            <h2 id="libraryTitle">Tất cả truyện</h2>
           </div>
 
           <div class="library-heading-actions">
-            <p class="library-hint">Chọn một cuốn để xem thông tin và mục lục</p>
-            <button id="libraryRandomButton" class="library-random-button" type="button">✦ Chọn ngẫu nhiên</button>
+            <button id="libraryRandomButton" class="library-random-button" type="button">Chọn ngẫu nhiên</button>
           </div>
         </div>
 
@@ -381,7 +250,6 @@
               class="mobile-filter-trigger"
               type="button"
               aria-label="Mở bộ lọc truyện">
-              <span aria-hidden="true">☷</span>
               Bộ lọc
             </button>
 
@@ -426,7 +294,7 @@
                 data-library-layout="grid"
                 aria-label="Hiển thị dạng lưới"
                 aria-pressed="true">
-                ▦
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"></rect><rect x="13.5" y="4" width="6.5" height="6.5"></rect><rect x="4" y="13.5" width="6.5" height="6.5"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5"></rect></svg>
               </button>
 
               <button
@@ -435,7 +303,7 @@
                 data-library-layout="list"
                 aria-label="Hiển thị dạng danh sách"
                 aria-pressed="false">
-                ☷
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
               </button>
             </div>
           </div>
@@ -444,7 +312,6 @@
         <div class="genre-filter-area">
           <div class="genre-filter-heading">
             <span>Thể loại</span>
-            <small>Có thể chọn nhiều thể loại</small>
           </div>
 
           <div
@@ -471,7 +338,7 @@
           id="emptyBookState"
           class="empty-book-state"
           hidden>
-          Không tìm thấy truyện phù hợp. Hãy thử tên hoặc thể loại khác.
+          Không có truyện nào khớp. Bỏ bớt bộ lọc để xem thêm.
         </p>
 
         <div
@@ -506,7 +373,7 @@
 
   <footer class="site-footer">
     <div class="home-container">
-      <p>Thư Viện Truyện — Một góc nhỏ dành cho người thích đọc.</p>
+      <p>Thư Viện Truyện</p>
     </div>
   </footer>
 
@@ -516,7 +383,7 @@
     type="button"
     aria-label="Lên đầu trang"
     title="Lên đầu trang"
-  >↑</button>
+  ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
 
   <!-- Hộp thoại sao lưu & Khôi phục -->
    <dialog id="backupDialog" class="backup-dialog" aria-labelledby="backupDialogTitle">
@@ -529,17 +396,17 @@
 
     <div class="backup-dialog-body">
       <div class="backup-block">
-        <h4>1. Sao lưu dữ liệu</h4>
+        <h4>Sao lưu dữ liệu</h4>
         <p>Tải tệp <code>.json</code> chứa toàn bộ tiến độ đọc, danh sách yêu thích và cài đặt của bạn về máy.</p>
         <button id="exportBackupBtn" class="backup-btn backup-btn-primary" type="button">
-          📥 Tải tệp sao lưu (.json)
+          Tải tệp sao lưu
         </button>
       </div>
 
       <div class="backup-block cloud-sync-block">
         <div class="cloud-sync-heading">
           <div>
-            <h4>2. Đồng bộ nhiều thiết bị</h4>
+            <h4>Đồng bộ nhiều thiết bị</h4>
             <p>Dùng cùng một mã bí mật trên các thiết bị. Không chia sẻ mã này với người khác.</p>
           </div>
           <span id="cloudSyncState" class="cloud-sync-state">Chưa kết nối</span>
@@ -556,18 +423,18 @@
         </div>
 
         <div class="sync-transfer-actions">
-          <button id="pullCloudData" class="backup-btn backup-btn-secondary" type="button">↓ Tải dữ liệu từ cloud</button>
-          <button id="pushCloudData" class="backup-btn backup-btn-primary" type="button">↑ Đồng bộ lên cloud</button>
+          <button id="pullCloudData" class="backup-btn backup-btn-secondary" type="button">Tải về từ cloud</button>
+          <button id="pushCloudData" class="backup-btn backup-btn-primary" type="button">Đồng bộ lên cloud</button>
         </div>
         <small id="cloudSyncLastTime" class="cloud-sync-last-time"></small>
       </div>
 
       <div class="backup-block">
-        <h4>3. Khôi phục dữ liệu</h4>
+        <h4>Khôi phục từ tệp</h4>
         <p>Nhập tệp sao lưu đã tải trước đây để đồng bộ lại tủ sách của bạn trên thiết bị này.</p>
         <input type="file" id="backupFileInput" accept=".json" style="display: none;">
         <button id="importBackupBtn" class="backup-btn backup-btn-secondary" type="button">
-          📤 Chọn tệp để khôi phục
+          Chọn tệp để khôi phục
         </button>
       </div>
 
@@ -580,8 +447,7 @@
     <div class="search-dialog-shell">
       <div class="search-dialog-header">
         <div>
-          <p class="dialog-eyebrow">TÌM KIẾM NHANH</p>
-          <h2 id="searchDialogTitle">Bạn muốn đọc truyện gì?</h2>
+          <h2 id="searchDialogTitle">Tìm truyện</h2>
         </div>
 
         <button id="closeSearchDialog" class="dialog-close-button" type="button" aria-label="Đóng tìm kiếm">
@@ -590,7 +456,7 @@
       </div>
 
       <label class="smart-search-field" for="smartSearchInput">
-        <span aria-hidden="true">⌕</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
         <input
           id="smartSearchInput"
           type="search"
@@ -618,13 +484,13 @@
         <img id="quickBookCover" src="assets/images/Logo.png" alt="">
       </div>
       <div class="quick-book-copy">
-        <p id="quickBookStatus" class="dialog-eyebrow">THÔNG TIN TRUYỆN</p>
+        <p id="quickBookStatus" class="quick-book-status">Thông tin truyện</p>
         <h2 id="quickBookTitle">Tên truyện</h2>
         <p id="quickBookAuthor" class="quick-book-author"></p>
         <div id="quickBookGenres" class="quick-book-genres"></div>
         <p id="quickBookDescription" class="quick-book-description"></p>
         <div class="quick-book-actions">
-          <a id="quickBookRead" class="featured-read-button" href="#">Đọc ngay</a>
+          <a id="quickBookRead" class="featured-read-button" href="#">Đọc chương 1</a>
           <a id="quickBookDetail" class="featured-detail-button" href="#">Xem mục lục</a>
         </div>
       </div>
@@ -636,8 +502,7 @@
     <div class="filter-dialog-shell">
       <div class="filter-dialog-header">
         <div>
-          <p class="dialog-eyebrow">KHÁM PHÁ</p>
-          <h2 id="filterDialogTitle">Lọc kho truyện</h2>
+          <h2 id="filterDialogTitle">Lọc truyện</h2>
         </div>
 
         <button id="closeFilterDialog" class="dialog-close-button" type="button" aria-label="Đóng bộ lọc">
@@ -692,7 +557,6 @@
     <div class="reading-dashboard-shell">
       <div class="reading-dashboard-header">
         <div>
-          <p class="dialog-eyebrow">THƯ VIỆN CỦA BẠN</p>
           <h2 id="readingDashboardTitle">Tiến độ đọc</h2>
         </div>
 
@@ -712,31 +576,30 @@
   <!-- Điều hướng điện thoại -->
   <nav class="mobile-bottom-navigation" aria-label="Điều hướng nhanh">
     <a class="mobile-nav-item is-active" href="#mainContent" data-mobile-nav="home">
-      <span aria-hidden="true">⌂</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg>
       <small>Trang chủ</small>
     </a>
 
     <a class="mobile-nav-item" href="#library" data-mobile-nav="library">
-      <span aria-hidden="true">▦</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.5-.8 2.9 15.6-3.5.8z"></path></svg>
       <small>Tủ sách</small>
     </a>
 
     <button id="mobileSearchButton" class="mobile-nav-item" type="button">
-      <span aria-hidden="true">⌕</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
       <small>Tìm kiếm</small>
     </button>
 
     <button id="mobileProgressButton" class="mobile-nav-item" type="button">
-      <span aria-hidden="true">◷</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>
       <small>Tiến độ</small>
     </button>
   </nav>
 
   <script src="assets/js/data-source.js?v=20261021-r2"></script>
   <script src="assets/js/sync-client.js?v=20261029-sync-1"></script>
-  <script src="assets/js/script.js?v=20261029-vietnamese-font-1"></script>
-  <script src="assets/js/home-effects.js?v=20261028-app-1"></script>
-  <script src="assets/js/home-app.js?v=20261029-close-buttons-1"></script>
-  <script src="assets/js/home-upgrades.js?v=20261029-side-summary-1"></script>
+  <script src="assets/js/script.js?v=20261208-ink-1"></script>
+  <script src="assets/js/home-app.js?v=20261208-ink-1"></script>
+  <script src="assets/js/home-upgrades.js?v=20261208-ink-1"></script>
 </body>
 </html>

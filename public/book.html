@@ -4,24 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta id="bookMetaDescription" name="description" content="Thông tin truyện, mục lục và tiến độ đọc tại Thư Viện Truyện.">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#e9e8e3">
   <title>Thông tin truyện | Thư Viện Truyện</title>
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-rounded.png?v=20261029-rounded-1">
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261029-vietnamese-font-1">
-  <link rel="stylesheet" href="assets/css/book-modern.css?v=20261029-vietnamese-font-1">
-  <link rel="stylesheet" href="assets/css/theme.css?v=20261029-book-upgrade-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/ink-base.css?v=20261208-ink-1">
+  <link rel="stylesheet" href="assets/css/ink-book.css?v=20261208-ink-1">
 </head>
 
 <body class="book-detail-page">
   <header class="detail-header">
     <div class="detail-header-inner">
       <a class="detail-brand" href="index.html" aria-label="Về Thư Viện Truyện">
-        <img src="assets/images/favicon-rounded.png" alt="" width="40" height="40">
-        <span><strong>Thư Viện Truyện</strong><small>Góc đọc của riêng bạn</small></span>
+        <img src="assets/images/Logo.png" alt="" width="32" height="32">
+        <span><strong>Thư Viện Truyện</strong></span>
       </a>
       <div class="detail-header-actions">
-        <a class="back-library" href="index.html"><span aria-hidden="true">←</span> Trở về thư viện</a>
+        <a class="back-library" href="index.html">Thư viện</a>
         <button class="site-theme-toggle" type="button" data-theme-toggle aria-label="Chuyển giao diện">
           <span class="theme-toggle-icon" aria-hidden="true">☾</span>
         </button>
@@ -32,21 +33,17 @@
   <main class="detail-shell">
     <p id="detailStatus" class="detail-status" aria-live="polite">
       <span class="detail-loading-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>Đang chuẩn bị không gian đọc...</span>
+      <span>Đang tải thông tin truyện...</span>
     </p>
 
     <article id="bookDetail" class="detail-card" hidden>
-      <div class="detail-card-backdrop" aria-hidden="true"><img id="detailBackdrop" alt=""></div>
       <div class="detail-cover-column">
         <div class="detail-cover-wrapper">
-          <span class="detail-cover-glow" aria-hidden="true"></span>
           <img id="detailCover" class="detail-cover" src="" alt="">
-          <span class="detail-cover-seal">THƯ VIỆN TUYỂN CHỌN</span>
         </div>
       </div>
 
       <div class="detail-information">
-        <p class="detail-label">THÔNG TIN TRUYỆN</p>
         <h1 id="detailTitle"></h1>
         <p id="detailAuthor" class="detail-author"></p>
         <div class="detail-badges"><span id="detailBookStatus"></span><span id="detailChapterCount"></span></div>
@@ -57,7 +54,7 @@
         </dl>
 
         <section class="detail-description">
-          <div class="detail-description-heading"><h2>Giới thiệu</h2><span>TÓM TẮT NỘI DUNG</span></div>
+          <div class="detail-description-heading"><h2>Giới thiệu</h2></div>
           <p id="detailDescription" class="is-collapsed"></p>
           <button id="toggleDescriptionButton" class="detail-description-toggle" type="button" hidden>Xem thêm</button>
         </section>
@@ -74,7 +71,7 @@
     <section id="readingJourney" class="reading-journey" aria-labelledby="readingJourneyTitle" hidden>
       <div class="reading-journey-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h4v17H7a2.5 2.5 0 0 0-2.5 2V5.5ZM19.5 5.5A2.5 2.5 0 0 0 17 3h-4v17h4a2.5 2.5 0 0 1 2.5 2V5.5Z"/></svg></div>
       <div class="reading-journey-copy">
-        <p>HÀNH TRÌNH ĐỌC</p><h2 id="readingJourneyTitle">Sẵn sàng bắt đầu</h2><span id="readingJourneyText">Tiến độ đọc của bạn sẽ được lưu trên thiết bị này.</span>
+        <h2 id="readingJourneyTitle">Sẵn sàng bắt đầu</h2><span id="readingJourneyText">Tiến độ đọc của bạn sẽ được lưu trên thiết bị này.</span>
         <div class="reading-journey-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="readingJourneyBar"></i></div>
       </div>
       <div class="reading-journey-actions">
@@ -84,10 +81,10 @@
     </section>
 
     <section id="chapterSection" class="chapter-section" aria-labelledby="chapterSectionTitle" hidden>
-      <div class="chapter-section-header"><div><p class="detail-label">MỤC LỤC</p><h2 id="chapterSectionTitle">Danh sách chương</h2></div><p id="chapterRangeSummary" class="chapter-range-summary"></p></div>
+      <div class="chapter-section-header"><div><h2 id="chapterSectionTitle">Mục lục</h2></div><p id="chapterRangeSummary" class="chapter-range-summary"></p></div>
 
       <section class="latest-chapters" aria-labelledby="latestChaptersTitle">
-        <div class="latest-chapters-heading"><div><p class="detail-label">VỪA CẬP NHẬT</p><h3 id="latestChaptersTitle">Chương mới nhất</h3></div><span>5 chương gần nhất</span></div>
+        <div class="latest-chapters-heading"><div><h3 id="latestChaptersTitle">Chương mới nhất</h3></div></div>
         <div id="latestChapterList" class="latest-chapter-list"></div>
       </section>
 
@@ -101,16 +98,16 @@
         <div class="chapter-search-box">
           <label class="chapter-search-label" for="chapterSearchInput">Tìm chương</label>
           <div class="chapter-search-control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="chapterSearchInput" class="chapter-search-input" type="search" placeholder="Nhập số hoặc tên chương..." aria-controls="chapterList" autocomplete="off"><button id="clearChapterSearch" class="chapter-search-clear" type="button" hidden>Xóa</button></div>
-          <p id="chapterSearchStatus" class="chapter-search-status" aria-live="polite">Kết hợp tìm kiếm với phần truyện và tiến độ đọc.</p>
+          <p id="chapterSearchStatus" class="chapter-search-status" aria-live="polite"></p>
         </div>
       </div>
 
-      <div class="chapter-pagination" aria-label="Chuyển nhóm chương"><button id="previousChapterPage" class="chapter-page-button" type="button">← Nhóm trước</button><select id="chapterPageSelect" class="chapter-page-select" aria-label="Chọn nhóm chương"></select><button id="nextChapterPage" class="chapter-page-button" type="button">Nhóm sau →</button></div>
+      <div class="chapter-pagination" aria-label="Chuyển nhóm chương"><button id="previousChapterPage" class="chapter-page-button" type="button">Nhóm trước</button><select id="chapterPageSelect" class="chapter-page-select" aria-label="Chọn nhóm chương"></select><button id="nextChapterPage" class="chapter-page-button" type="button">Nhóm sau</button></div>
       <div id="chapterList" class="chapter-list"></div>
     </section>
 
     <section id="relatedBooksSection" class="related-books-section" aria-labelledby="relatedBooksTitle" hidden>
-      <div class="related-books-heading"><div><p class="detail-label">CÓ THỂ BẠN SẼ THÍCH</p><h2 id="relatedBooksTitle">Truyện cùng thể loại</h2></div><a href="index.html">Khám phá thư viện <span aria-hidden="true">→</span></a></div>
+      <div class="related-books-heading"><div><h2 id="relatedBooksTitle">Truyện cùng thể loại</h2></div><a href="index.html">Xem tất cả</a></div>
       <div id="relatedBooksList" class="related-books-list"></div>
     </section>
   </main>
@@ -122,8 +119,8 @@
     <button id="mobileShareButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg><span>Chia sẻ</span></button>
   </nav>
 
-  <div id="detailToast" class="detail-toast" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><p></p></div>
+  <div id="detailToast" class="detail-toast" role="status" aria-live="polite" hidden><p></p></div>
   <script src="assets/js/data-source.js?v=20261021-r2"></script>
-  <script src="assets/js/book-modern.js?v=20261029-chapter-labels-1"></script>
+  <script src="assets/js/book-modern.js?v=20261208-ink-1"></script>
 </body>
 </html>

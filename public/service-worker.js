@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'webdocsach-shell-v24';
+const CACHE_VERSION = 'webdocsach-shell-v25';
 const DATA_RUNTIME_CACHE = 'webdocsach-data-runtime-v1';
 const BASE_URL = new URL('./', self.location.href);
 
@@ -10,9 +10,10 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './assets/css/style.css',
   './assets/css/theme.css',
-  './assets/css/home.css',
-  './assets/css/home-upgrades.css',
-  './assets/css/book-modern.css',
+  './assets/css/ink-base.css',
+  './assets/css/ink-home.css',
+  './assets/css/ink-reader.css',
+  './assets/css/ink-book.css',
   './assets/css/reader.css',
   './assets/css/reader-upgrades.css',
   './assets/js/theme.js',
@@ -20,7 +21,6 @@ const SHELL_FILES = [
   './assets/js/sync-client.js',
   './assets/js/script.js',
   './assets/js/book-modern.js',
-  './assets/js/home-effects.js',
   './assets/js/home-app.js',
   './assets/js/home-upgrades.js',
   './assets/js/reader-experience.js',

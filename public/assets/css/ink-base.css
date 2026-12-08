@@ -1,0 +1,432 @@
+/*
+ * Thư Viện Truyện: nền tảng giao diện "Mực và triện son".
+ * Màu, font, header, nút và hộp thoại dùng chung cho trang chủ và trang truyện.
+ * Quy tắc: nền phẳng, không kính mờ, không gradient trang trí, chỉ 3 mức bo góc.
+ * Màu son (--seal) chỉ dùng cho: nút đọc chính, dấu "Hoàn thành", trạng thái đang chọn.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #e9e8e3;
+  --ink-2: #f3f2ee;
+  --ink-3: #dddbd4;
+  --line: #cfcdc6;
+  --text: #22211e;
+  --text-dim: #6b675e;
+  --seal: #b3352d;
+  --seal-ink: #ffffff;
+  --stamp-paper: #f4efe4;
+  --overlay: rgb(28 27 25 / 55%);
+
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-read: "Literata", Georgia, "Times New Roman", serif;
+
+  --r-s: 4px;
+  --r-m: 8px;
+
+  --wrap: 1180px;
+  --gutter: 20px;
+  --header-h: 64px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #1c1b19;
+  --ink-2: #252421;
+  --ink-3: #2e2d29;
+  --line: #3a3834;
+  --text: #e6e2d8;
+  --text-dim: #9a958a;
+  --seal: #c8423a;
+  --seal-ink: #fff8f2;
+  --overlay: rgb(0 0 0 / 62%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+
+.screen-reader-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.home-container {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Dấu son: nhãn "Hoàn thành" */
+.seal {
+  display: inline-block;
+  padding: 1px 7px 2px;
+  border: 1.5px solid var(--seal);
+  border-radius: 2px;
+  background: var(--stamp-paper);
+  color: var(--seal);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--header-h);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex: none;
+}
+
+.site-brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-s);
+}
+
+.site-brand-copy strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-brand-copy small {
+  display: none;
+}
+
+.header-search {
+  position: relative;
+  flex: 1;
+  max-width: 440px;
+  margin-left: auto;
+}
+
+.header-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-dim);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.header-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--ink-2);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.header-search input::placeholder {
+  color: var(--text-dim);
+}
+
+.header-search input:focus {
+  outline: none;
+  border-color: var(--text-dim);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.library-link {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.library-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-theme-toggle,
+.backup-toggle-btn,
+.install-app-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+}
+
+.site-theme-toggle:hover,
+.backup-toggle-btn:hover,
+.install-app-button:hover {
+  border-color: var(--line);
+  background: var(--ink-2);
+}
+
+.theme-toggle-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* ---------- Nút ---------- */
+.featured-read-button,
+.featured-detail-button,
+.backup-btn,
+.apply-mobile-filters,
+.load-more-books,
+.library-random-button,
+.clear-book-filters,
+.section-text-button,
+.section-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.featured-detail-button:hover,
+.backup-btn-secondary:hover,
+.load-more-books:hover,
+.library-random-button:hover,
+.clear-book-filters:hover {
+  border-color: var(--text-dim);
+  background: var(--ink-2);
+}
+
+.featured-read-button,
+.backup-btn-primary,
+.apply-mobile-filters {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: var(--seal-ink);
+}
+
+.featured-read-button:hover,
+.backup-btn-primary:hover,
+.apply-mobile-filters:hover {
+  filter: brightness(1.08);
+}
+
+.section-text-button,
+.section-text-link,
+.clear-book-filters {
+  min-height: 0;
+  padding: 4px 0;
+  border: 0;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.section-text-button:hover,
+.section-text-link:hover,
+.clear-book-filters:hover {
+  background: none;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+select {
+  height: 38px;
+  padding: 0 32px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--ink-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888378' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center / 16px;
+  color: var(--text);
+  font-size: 14px;
+  appearance: none;
+}
+
+/* ---------- Hộp thoại ---------- */
+dialog {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--ink-2);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 28%);
+}
+
+dialog::backdrop {
+  background: var(--overlay);
+}
+
+dialog[open] {
+  animation: ink-dialog-in 160ms ease-out;
+}
+
+@keyframes ink-dialog-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.dialog-close-button,
+.backup-close-btn,
+.home-toast-close {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.dialog-close-button:hover,
+.backup-close-btn:hover {
+  background: var(--ink-3);
+  color: var(--text);
+}
+
+.dialog-eyebrow {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+    --header-h: 56px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .site-brand-copy,
+  .library-link {
+    display: none;
+  }
+
+  .header-search {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

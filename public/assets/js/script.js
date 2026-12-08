@@ -7,11 +7,11 @@ const HOME_BOOK_BATCH_SIZE = 12;
 const {createDataUrl, createBookDataUrl} = window.WebDocSachData;
 
 const THEMES = [
-  { name: 'dark', color: '#0a0f1b' },
-  { name: 'light', color: '#eef1f5' },
-  { name: 'sepia', color: '#e9dfcb' },
+  { name: 'dark', color: '#1c1b19' },
+  { name: 'light', color: '#f3f2ee' },
+  { name: 'sepia', color: '#efe6d2' },
   { name: 'oled', color: '#000000' },
-  { name: 'sage', color: '#dfe9df' }
+  { name: 'sage', color: '#e3e8de' }
 ];
 
 let booksData = [];
@@ -357,7 +357,7 @@ function updateFeaturedProgress(book) {
   const savedRatio = Number(progress.scrollRatio);
 
   const chapterPercent = Number.isFinite(savedRatio) ? Math.round(Math.min(Math.max(savedRatio, 0), 1) * 100) : 0;
-  progressText.textContent = chapterPercent > 0 ? `Chương ${chapter} • ${chapterPercent}%` : `Chương ${chapter}`;
+  progressText.textContent = chapterPercent > 0 ? `Chương ${chapter}, ${chapterPercent}%` : `Chương ${chapter}`;
   progressBar.style.width = `${chapterPercent}%`;
   progressContainer.hidden = false;
 }
@@ -394,7 +394,7 @@ function createContinueReadingCard(book, progress) {
   const chapterText = document.createElement('p');
   chapterText.className = 'continue-card-chapter';
 
-  chapterText.textContent = chapterPercent > 0 ? `Chương ${chapter} • Đã đọc ${chapterPercent}%` : `Tiếp tục chương ${chapter}`;
+  chapterText.textContent = chapterPercent > 0 ? `Chương ${chapter}, đã đọc ${chapterPercent}%` : `Chương ${chapter}`;
 
   const progressTrack = document.createElement('div');
   progressTrack.className = 'continue-card-progress';
@@ -617,7 +617,14 @@ function renderFeaturedBook(book) {
 
   readButton.href = `reader.html?book=${encodeURIComponent(book.id)}&chap=${chapter}`;
 
-  readButton.textContent = savedProgress?.chapter ? `Đọc tiếp chương ${chapter}` : 'Đọc ngay';
+  readButton.textContent = savedProgress?.chapter ? `Đọc tiếp chương ${chapter}` : 'Đọc chương 1';
+
+  const statusEl = document.getElementById('featuredStatus');
+  if (statusEl) {
+    const done = isCompletedBook(book);
+    statusEl.textContent = 'Hoàn thành';
+    statusEl.hidden = !done;
+  }
 
   updateFeaturedProgress(book);
 
@@ -646,8 +653,9 @@ function updateBookResultStatus(list) {
     (document.getElementById('bookLengthFilter')?.value || 'all') !== 'all';
 
   if (resultCount) {
-    const visibleCount = Math.min(homeBookDisplayLimit, list.length);
-    resultCount.textContent = `Hiển thị ${visibleCount} trong ${list.length} kết quả • ${booksData.length} truyện`;
+    resultCount.textContent = list.length === booksData.length
+      ? `${booksData.length} truyện`
+      : `${list.length} / ${booksData.length} truyện`;
   }
 
   if (emptyState) {
@@ -720,7 +728,7 @@ function renderBookList(list) {
     }, { once: true });
 
     const statusBadge = document.createElement('span');
-    statusBadge.className = 'book-status-badge';
+    statusBadge.className = isCompletedBook(book) ? 'book-status-badge seal' : 'book-status-badge';
     statusBadge.textContent = book.status || 'Đang cập nhật';
 
     const favoriteButton = document.createElement('button');
@@ -820,6 +828,7 @@ function renderBookList(list) {
 
     footer.append(detailText, readButton);
     info.appendChild(footer);
+    info.prepend(title);
     card.append(coverArea, info);
 
     const openBookDetail = () => {
@@ -1154,7 +1163,11 @@ function updateReaderChapterUI(title = '') {
   const dockChapterEl = document.getElementById('readerDockChapter');
   const dockProgressEl = document.getElementById('readerDockProgress');
 
-  if (titleEl) titleEl.textContent = displayTitle;
+  // "Chương 1: Người phụ nữ xa lạ" -> số chương ở dòng nhỏ, tên chương ở tiêu đề.
+  const strippedTitle = String(displayTitle || '')
+    .replace(/^\s*chương\s*\d+\s*[:.\-–—]\s*/i, '')
+    .trim();
+  if (titleEl) titleEl.textContent = strippedTitle || displayTitle;
   if (numberEl) numberEl.textContent = chapterLabel;
   if (headerEl) headerEl.textContent = displayTitle;
   if (dockChapterEl) dockChapterEl.textContent = chapterLabel;
@@ -1236,9 +1249,7 @@ function showChapterMeta(text) {
   metaEl.innerHTML = '';
   const inner = document.createElement('div');
   inner.className = 'chapter-meta-inner';
-  inner.innerHTML = `<span>${words.toLocaleString('vi-VN')} từ</span>` +
-                    `<span class="chapter-meta-dot"></span>` +
-                    `<span>${minutes} phút đọc</span>`;
+  inner.textContent = `${minutes} phút đọc`;
   metaEl.appendChild(inner);
   metaEl.hidden = false;
 }
@@ -2187,12 +2198,10 @@ function syncSettingsUI() {
   });
 
   const savedFont = localStorage.getItem('fontFamily');
-  const activeFont = savedFont === 'Merriweather'
-    ? 'Noto Serif'
-    : (savedFont || 'Noto Serif');
+  const activeFont = normalizeReaderFontName(savedFont);
 
-  if (savedFont === 'Merriweather') {
-    localStorage.setItem('fontFamily', 'Noto Serif');
+  if (savedFont && savedFont !== activeFont) {
+    localStorage.setItem('fontFamily', activeFont);
   }
   document.querySelectorAll('[data-font]').forEach(button => {
     const isActive = button.dataset.font === activeFont;
@@ -2284,19 +2293,29 @@ function adjustFontSize(delta) {
   applyFontSize(nextSize, false);
 }
 
+const READER_FONTS = {
+  Literata: "'Literata', Georgia, 'Times New Roman', serif",
+  'Be Vietnam Pro': "'Be Vietnam Pro', 'Segoe UI', sans-serif",
+  Verdana: "'Verdana', 'Geneva', sans-serif"
+};
+
+// Đổi tên font cũ (Noto, Merriweather) sang bộ font mới.
+function normalizeReaderFontName(fontName) {
+  const legacy = {
+    'Noto Serif': 'Literata',
+    Merriweather: 'Literata',
+    'Noto Sans': 'Be Vietnam Pro'
+  };
+  const name = legacy[fontName] || fontName;
+  return READER_FONTS[name] ? name : 'Literata';
+}
+
 function setFont(fontName, close = false) {
   const content = getReaderContent();
   if (!content) return;
 
-  const fontMap = {
-    'Noto Sans': "'Noto Sans', 'Segoe UI', 'Verdana', sans-serif",
-    'Noto Serif': "'Noto Serif', 'Times New Roman', serif",
-    Verdana: "'Verdana', 'Geneva', sans-serif"
-  };
-
-  const normalizedFontName = fontName === 'Merriweather' ? 'Noto Serif' : fontName;
-  const nextFont = fontMap[normalizedFontName] ? normalizedFontName : 'Noto Serif';
-  content.style.setProperty('--font-family', fontMap[nextFont]);
+  const nextFont = normalizeReaderFontName(fontName);
+  content.style.setProperty('--font-family', READER_FONTS[nextFont]);
   localStorage.setItem('fontFamily', nextFont);
   syncSettingsUI();
 
@@ -2347,9 +2366,9 @@ function setTextAlign(value, close = false) {
 
 function setReaderWidth(value, close = false) {
   const widths = {
-    narrow: '680px',
-    normal: '820px',
-    wide: '1000px'
+    narrow: '600px',
+    normal: '700px',
+    wide: '860px'
   };
   const nextValue = widths[value] ? value : 'normal';
 

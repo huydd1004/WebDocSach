@@ -24,7 +24,7 @@
 
   if (!paper || !flow || !content) return;
 
-  let readerMode = localStorage.getItem(MODE_KEY) || 'paginated';
+  let readerMode = localStorage.getItem(MODE_KEY) || 'scroll';
   let readerPageIndex = 0;
   let readerPageCount = 1;
   let paginationTimer = null;

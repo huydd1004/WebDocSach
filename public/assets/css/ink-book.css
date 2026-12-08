@@ -1,0 +1,804 @@
+/* Trang thông tin truyện: Thư Viện Truyện */
+
+/* ---------- Header ---------- */
+.detail-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--wrap);
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.detail-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.detail-brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-s);
+}
+
+.detail-brand strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.detail-brand small {
+  display: none;
+}
+
+.detail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.back-library {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-library:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Khung chính ---------- */
+.detail-shell {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 80px;
+}
+
+.detail-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 80px 0;
+  color: var(--text-dim);
+}
+
+.detail-status.is-error {
+  color: var(--seal);
+}
+
+.detail-loading-mark {
+  display: none;
+}
+
+/* ---------- Thông tin truyện ---------- */
+.detail-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--r-m);
+  background: var(--ink-3);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 20%);
+}
+
+.detail-information {
+  max-width: 640px;
+}
+
+.detail-information h1 {
+  font-family: var(--font-read);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.detail-author {
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 17px;
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.detail-badges .seal {
+  font-size: 12px;
+}
+
+.detail-metadata {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 6px 28px;
+  margin: 22px 0 0;
+  font-size: 14px;
+}
+
+.detail-metadata div {
+  display: grid;
+  gap: 2px;
+}
+
+.detail-metadata dt {
+  color: var(--text-dim);
+}
+
+.detail-metadata dd {
+  margin: 0;
+}
+
+.detail-genre-list span:not(:last-child)::after {
+  content: ", ";
+}
+
+.detail-description {
+  margin-top: 28px;
+}
+
+.detail-description-heading h2 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+#detailDescription {
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+#detailDescription.is-collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail-description-toggle {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.detail-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.detail-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.detail-button:hover {
+  border-color: var(--text-dim);
+  background: var(--ink-2);
+}
+
+.detail-button-primary,
+.detail-button-primary:hover {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: var(--seal-ink);
+}
+
+.detail-button-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Khi đã có tiến độ, "Đọc tiếp" là nút chính, "Đọc từ đầu" lùi xuống */
+.detail-actions:has(#continueReadingButton:not([hidden])) .detail-button-primary {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+  filter: none;
+}
+
+.detail-actions:has(#continueReadingButton:not([hidden])) #continueReadingButton {
+  order: -1;
+  border-color: var(--seal);
+  background: var(--seal);
+  color: var(--seal-ink);
+}
+
+.detail-button-primary svg,
+.detail-button-secondary svg {
+  display: none;
+}
+
+.detail-button.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.detail-button-favorite.is-favorite,
+.detail-button-favorite[aria-pressed="true"] {
+  color: var(--seal);
+}
+
+.detail-button-favorite.is-favorite svg,
+.detail-button-favorite[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* ---------- Tiến độ ---------- */
+.reading-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.reading-journey-icon {
+  display: none;
+}
+
+.reading-journey-copy h2 {
+  font-size: 17px;
+}
+
+.reading-journey-copy > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.reading-journey-progress {
+  max-width: 420px;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--line);
+}
+
+.reading-journey-progress i {
+  display: block;
+  height: 100%;
+  background: var(--seal);
+}
+
+.reading-journey-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.journey-continue-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.journey-continue-button svg {
+  display: none;
+}
+
+.journey-continue-button:hover {
+  border-color: var(--text-dim);
+  background: var(--ink-2);
+}
+
+#resetReadingProgress {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Mục lục ---------- */
+.chapter-section {
+  padding-top: 40px;
+}
+
+.chapter-section-header,
+.related-books-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.chapter-section-header h2,
+.related-books-heading h2 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.chapter-range-summary {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.detail-label {
+  display: none;
+}
+
+.latest-chapters {
+  margin-bottom: 28px;
+}
+
+.latest-chapters-heading h3 {
+  margin-bottom: 8px;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.latest-chapter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.latest-chapter-link {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  text-decoration: none;
+}
+
+.latest-chapter-link:hover {
+  background: var(--ink-2);
+}
+
+.latest-chapter-number {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.latest-chapter-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.latest-chapter-badge {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  color: var(--seal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chapter-controls {
+  display: grid;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.chapter-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px 22px;
+}
+
+.chapter-control-field {
+  display: grid;
+  gap: 4px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.chapter-read-filter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chapter-read-filter legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.chapter-read-filter div {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+
+.chapter-read-filter button {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.chapter-read-filter button + button {
+  border-left: 1px solid var(--line);
+}
+
+.chapter-read-filter button.is-active {
+  background: var(--text);
+  color: var(--ink);
+}
+
+.chapter-search-label {
+  display: none;
+}
+
+.chapter-search-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 440px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--ink-2);
+  color: var(--text-dim);
+}
+
+.chapter-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+
+.chapter-search-clear {
+  padding: 2px 6px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.chapter-search-status {
+  min-height: 1.2em;
+  margin-top: 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.chapter-search-status:empty {
+  display: none;
+}
+
+.chapter-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+
+.chapter-page-button {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  background: transparent;
+  font-size: 14px;
+}
+
+.chapter-page-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.chapter-page-select {
+  flex: 1;
+  max-width: 260px;
+}
+
+.chapter-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+
+.chapter-link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 10px;
+  gap: 10px;
+  align-items: baseline;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.chapter-link:hover .chapter-link-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chapter-link-number {
+  color: var(--text-dim);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-link-title {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chapter-link.is-read .chapter-link-title {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.chapter-link.is-current .chapter-link-title {
+  color: var(--seal);
+  font-weight: 600;
+}
+
+.chapter-link-state {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.chapter-link.is-current .chapter-link-state {
+  background: var(--seal);
+}
+
+.chapter-search-empty {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  padding: 32px 0;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.chapter-search-empty strong {
+  color: var(--text);
+}
+
+/* ---------- Truyện liên quan ---------- */
+.related-books-section {
+  padding-top: 56px;
+}
+
+.related-books-heading a {
+  color: var(--text-dim);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.related-books-heading a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.related-books-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 24px 20px;
+}
+
+.related-book-card {
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.related-book-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--r-m);
+}
+
+.related-book-card span {
+  display: grid;
+  gap: 2px;
+}
+
+.related-book-card strong {
+  font-size: 14px;
+}
+
+.related-book-card small {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.related-book-card:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Thông báo & thanh dưới điện thoại ---------- */
+.detail-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--r-s);
+  background: var(--text);
+  color: var(--ink);
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+.mobile-book-actions {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .detail-header-inner {
+    height: 56px;
+  }
+
+  .detail-brand strong {
+    display: none;
+  }
+
+  .detail-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 18px;
+    padding: 24px 0 28px;
+  }
+
+  .detail-information {
+    display: contents;
+  }
+
+  .detail-information > h1,
+  .detail-information > .detail-author,
+  .detail-information > .detail-badges {
+    grid-column: 2;
+  }
+
+  .detail-cover-column {
+    grid-row: 1 / span 3;
+  }
+
+  .detail-information h1 {
+    font-size: 26px;
+  }
+
+  .detail-author {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .detail-badges {
+    align-self: start;
+    margin-top: 10px;
+  }
+
+  .detail-metadata,
+  .detail-description,
+  .detail-actions {
+    grid-column: 1 / -1;
+  }
+
+  .detail-metadata {
+    margin-top: 4px;
+  }
+
+  .detail-description {
+    margin-top: 0;
+  }
+
+  .detail-actions {
+    margin-top: 0;
+  }
+
+  .detail-actions .detail-button-primary,
+  .detail-actions #continueReadingButton {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .detail-button-favorite,
+  .detail-button-share {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .reading-journey {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-list {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-filter-row {
+    gap: 12px;
+  }
+
+  .chapter-control-field select {
+    max-width: 46vw;
+  }
+
+  .related-books-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}

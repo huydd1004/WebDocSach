@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#1c1b19">
   <title>Đọc truyện</title>
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-rounded.png?v=20261029-rounded-1">
   <link rel="stylesheet" href="assets/css/style.css?v=20261029-vietnamese-font-1">
   <link rel="stylesheet" href="assets/css/reader.css?v=20261029-vietnamese-font-1">
   <link rel="stylesheet" href="assets/css/reader-upgrades.css?v=20261029-search-layout-2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/ink-reader.css?v=20261208-ink-1">
 </head>
 
 <body class="reader-page reader-v2" data-reader-theme="dark">
@@ -22,7 +25,7 @@
 
       <button class="home-logo-btn home-brand-btn" onclick="goHome()" aria-label="Trang chủ" title="Trang chủ">
         <img class="home-logo" src="assets/images/Logo.png" alt="">
-        <span class="home-brand-text">Thư viện truyện</span>
+        <span class="home-brand-text">Thư Viện Truyện</span>
       </button>
 
       <div class="reader-header-context">
@@ -55,8 +58,8 @@
 
     <div class="nav top-nav">
       <button class="top-nav-chapter-btn top-nav-prev" type="button" onclick="prevChapter()" aria-label="Chương trước">
-        <span class="top-nav-chapter-icon" aria-hidden="true">&larr;</span>
-        <span>Trước</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Chương trước</span>
       </button>
 
       <div class="reader-top-select-field">
@@ -76,8 +79,8 @@
       </div>
 
       <button class="top-nav-chapter-btn top-nav-next" type="button" onclick="nextChapter()" aria-label="Chương sau">
-        <span>Sau</span>
-        <span class="top-nav-chapter-icon" aria-hidden="true">&rarr;</span>
+        <span>Chương sau</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
 
     </div>
@@ -88,9 +91,7 @@
     <div id="readerPageFlow" class="reader-page-flow">
     <header class="reader-chapter-hero">
       <div class="reader-chapter-kicker">
-        <span class="reader-kicker-line" aria-hidden="true"></span>
         <span id="readerChapterNumber">Chương</span>
-        <span class="reader-kicker-line" aria-hidden="true"></span>
       </div>
 
       <h1 id="readerChapterTitle">Đang tải chương...</h1>
@@ -151,7 +152,6 @@
 <aside id="tocPanel" class="reader-side-panel reader-toc-panel" aria-hidden="true" aria-labelledby="tocPanelTitle">
   <header class="reader-panel-header">
     <div>
-      <span class="reader-panel-eyebrow">Điều hướng</span>
       <h2 id="tocPanelTitle">Mục lục</h2>
     </div>
     <button class="reader-panel-close" type="button" onclick="closeReaderPanels()" aria-label="Đóng mục lục">
@@ -198,8 +198,7 @@
 <aside id="settings" class="reader-side-panel reader-settings-panel" aria-hidden="true" aria-labelledby="settingsPanelTitle">
   <header class="reader-panel-header">
     <div>
-      <span class="reader-panel-eyebrow">Không gian đọc</span>
-      <h2 id="settingsPanelTitle">Tùy chỉnh</h2>
+      <h2 id="settingsPanelTitle">Tùy chỉnh đọc</h2>
     </div>
     <button class="reader-panel-close" type="button" onclick="closeReaderPanels()" aria-label="Đóng tùy chỉnh">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"></path></svg>
@@ -228,8 +227,8 @@
     </label>
 
     <div class="settings-control settings-segment font-segment" role="group" aria-label="Font chữ">
-      <button type="button" data-font="Noto Serif" onclick="setFont('Noto Serif')">Serif</button>
-      <button type="button" data-font="Noto Sans" onclick="setFont('Noto Sans')">Sans</button>
+      <button type="button" data-font="Literata" onclick="setFont('Literata')">Có chân</button>
+      <button type="button" data-font="Be Vietnam Pro" onclick="setFont('Be Vietnam Pro')">Không chân</button>
       <button type="button" data-font="Verdana" onclick="setFont('Verdana')">Verdana</button>
     </div>
   </div>
@@ -356,8 +355,8 @@
     </div>
 
     <div class="reader-offline-actions">
-      <button id="saveOfflineChapters" type="button" onclick="saveReaderOffline()">↓ Lưu 5 chương ngoại tuyến</button>
-      <button id="clearOfflineChapters" type="button" onclick="clearReaderOffline()">Xóa bản ngoại tuyến</button>
+      <button id="saveOfflineChapters" type="button" onclick="saveReaderOffline()">Lưu 5 chương để đọc offline</button>
+      <button id="clearOfflineChapters" type="button" onclick="clearReaderOffline()">Xóa bản offline</button>
       <small id="readerOfflineStatus" aria-live="polite"></small>
     </div>
 
@@ -378,7 +377,6 @@
 <aside id="readerAnnotationsPanel" class="reader-side-panel reader-annotations-panel" aria-hidden="true" aria-labelledby="readerAnnotationsTitle">
   <header class="reader-panel-header">
     <div>
-      <span class="reader-panel-eyebrow">Sổ tay đọc</span>
       <h2 id="readerAnnotationsTitle">Dấu trang & ghi chú</h2>
     </div>
     <button class="reader-panel-close" type="button" onclick="closeReaderPanels()" aria-label="Đóng sổ tay">
@@ -388,11 +386,11 @@
 
   <div class="reader-panel-body reader-annotations-body">
     <button id="bookmarkCurrentPage" class="reader-bookmark-button" type="button">
-      <span aria-hidden="true">◇</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
       <span><strong>Đánh dấu vị trí hiện tại</strong><small>Lưu chương và trang đang đọc</small></span>
     </button>
 
-    <button id="exportReaderNotes" class="reader-export-notes" type="button">↓ Xuất ghi chú thành file</button>
+    <button id="exportReaderNotes" class="reader-export-notes" type="button">Xuất ghi chú ra file</button>
 
     <p class="reader-annotation-help">Bôi chọn một đoạn chữ trong trang để đánh dấu hoặc thêm ghi chú.</p>
     <div id="readerAnnotationsList" class="reader-annotations-list"></div>
@@ -403,7 +401,6 @@
 <aside id="readerSearchPanel" class="reader-side-panel reader-search-panel" aria-hidden="true" aria-labelledby="readerSearchTitle">
   <header class="reader-panel-header">
     <div>
-      <span class="reader-panel-eyebrow">Tra cứu nội dung</span>
       <h2 id="readerSearchTitle">Tìm trong truyện</h2>
     </div>
     <button class="reader-panel-close" type="button" onclick="closeReaderPanels()" aria-label="Đóng tìm kiếm">
@@ -437,8 +434,8 @@
 
   <script src="assets/js/data-source.js?v=20261021-r2"></script>
   <script src="assets/js/sync-client.js?v=20261029-sync-1"></script>
-  <script src="assets/js/script.js?v=20261029-vietnamese-font-1"></script>
-  <script src="assets/js/reader-experience.js?v=20261029-reader-pro-1"></script>
-<button id="scrollTopBtn" class="scroll-top" type="button" title="Lên đầu trang">&#11014;</button>
+  <script src="assets/js/script.js?v=20261208-ink-1"></script>
+  <script src="assets/js/reader-experience.js?v=20261208-ink-1"></script>
+<button id="scrollTopBtn" class="scroll-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </body>
 </html>

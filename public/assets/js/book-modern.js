@@ -195,7 +195,7 @@ function renderLatestChapters(bookId, chapters) {
     if (index === 0) {
       const badge = document.createElement('span');
       badge.className = 'latest-chapter-badge';
-      badge.textContent = 'MỚI NHẤT';
+      badge.textContent = 'Mới';
       link.appendChild(badge);
     }
     fragment.appendChild(link);
@@ -256,7 +256,7 @@ function renderChapterExplorer(options = {}) {
   const firstChapter = pageChapters[0]?.number;
   const lastChapter = pageChapters[pageChapters.length - 1]?.number;
   rangeSummary.textContent = firstChapter && lastChapter
-    ? `Chương ${firstChapter}–${lastChapter} · ${chapters.length.toLocaleString('vi-VN')} kết quả`
+    ? `${chapters.length.toLocaleString('vi-VN')} chương`
     : '0 chương phù hợp';
   searchStatus.textContent = chapterSearchQuery
     ? `Tìm thấy ${chapters.length.toLocaleString('vi-VN')} chương phù hợp.`
@@ -277,7 +277,7 @@ function populateChapterParts(chapters) {
     const partChapters = chapters.filter(chapter => getChapterPart(chapter.number) === part);
     const first = partChapters[0]?.number;
     const last = partChapters[partChapters.length - 1]?.number;
-    fragment.appendChild(new Option(`Phần ${part} · Chương ${first}–${last}`, String(part)));
+    fragment.appendChild(new Option(`Phần ${part}: chương ${first}–${last}`, String(part)));
   });
   select.replaceChildren(fragment);
 }
@@ -482,16 +482,17 @@ function renderReadingJourney(book, chapters) {
   const continueButton = document.getElementById('journeyContinueButton');
   const resetButton = document.getElementById('resetReadingProgress');
 
-  title.textContent = savedIndex >= 0 ? `Gần nhất: Chương ${savedChapter}` : 'Sẵn sàng bắt đầu';
+  title.textContent = savedIndex >= 0 ? `Bạn đang đọc chương ${savedChapter}` : 'Chưa đọc';
   text.textContent = savedIndex >= 0
-    ? `Bạn đã đi qua khoảng ${percent}% câu chuyện · ${savedIndex + 1}/${chapters.length.toLocaleString('vi-VN')} chương`
-    : `${chapters.length.toLocaleString('vi-VN')} chương đang chờ bạn khám phá.`;
+    ? `Đã đọc ${savedIndex + 1}/${chapters.length.toLocaleString('vi-VN')} chương, khoảng ${percent}% truyện`
+    : `${chapters.length.toLocaleString('vi-VN')} chương`;
   bar.style.width = `${percent}%`;
   progressElement.setAttribute('aria-valuenow', String(percent));
   continueButton.href = createReaderUrl(book.id, targetChapter);
   continueButton.querySelector('span').textContent = savedIndex >= 0 ? `Tiếp tục chương ${savedChapter}` : 'Bắt đầu đọc';
   resetButton.hidden = savedIndex < 0;
-  section.hidden = false;
+  // Chỉ hiện khi đã có tiến độ; nếu chưa đọc thì nút "Đọc từ đầu" là đủ.
+  section.hidden = savedIndex < 0;
 }
 
 function setupJourneyReset(book, chapters) {
@@ -531,7 +532,7 @@ function renderRelatedBooks(books, currentBook) {
     image.alt = `Bìa truyện ${book.title}`;
     image.loading = 'lazy';
     title.textContent = book.title || book.id;
-    meta.textContent = `${book.author || 'Đang cập nhật'} · ${normalizeGenres(book.genre)[0] || 'Truyện chữ'}`;
+    meta.textContent = book.author || 'Đang cập nhật';
     copy.append(title, meta);
     card.append(image, copy);
     fragment.appendChild(card);
@@ -554,15 +555,14 @@ function updateDocumentMetadata(book) {
 
 function renderBookDetail(book, chapters, books) {
   const cover = document.getElementById('detailCover');
-  const backdrop = document.getElementById('detailBackdrop');
   cover.src = book.cover;
   cover.alt = `Bìa truyện ${book.title}`;
-  backdrop.src = book.cover;
   cover.addEventListener('load', () => document.getElementById('bookDetail').classList.add('is-cover-loaded'), { once: true });
 
   document.getElementById('detailTitle').textContent = book.title;
-  document.getElementById('detailAuthor').textContent = book.author ? `Tác giả · ${book.author}` : 'Tác giả đang cập nhật';
+  document.getElementById('detailAuthor').textContent = book.author || 'Chưa rõ tác giả';
   document.getElementById('detailBookStatus').textContent = book.status || 'Đang cập nhật';
+  document.getElementById('detailBookStatus').classList.toggle('seal', /hoàn|full|completed/i.test(book.status || ''));
   document.getElementById('detailChapterCount').textContent = chapters.length
     ? `${chapters.length.toLocaleString('vi-VN')} chương`
     : 'Chưa có chương';
