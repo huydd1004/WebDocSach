@@ -566,12 +566,18 @@ body:not(.home-data-loading) .home-loading-skeleton {
 
 .book-info {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
+/* Tên dài tối đa 2 dòng, dài hơn thì hiện "..." */
 .book-info h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: 15px;
   line-height: 1.35;
 }
@@ -595,8 +601,10 @@ body:not(.home-data-loading) .home-loading-skeleton {
   display: none;
 }
 
+/* Đẩy thanh tiến độ xuống đáy thẻ để các thẻ cùng hàng thẳng nhau */
 .book-progress-block {
-  margin-top: 8px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .book-progress-heading {
@@ -736,6 +744,7 @@ body:not(.home-data-loading) .home-loading-skeleton {
 
 .grid.is-list-view .book-progress-block {
   max-width: 260px;
+  margin-top: 0;
 }
 
 .grid.is-list-view .book-hover-summary {
