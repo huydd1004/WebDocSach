@@ -489,11 +489,262 @@
   }
 }
 
+/* Báo lỗi */
+#content p.is-report-target {
+  background: var(--reader-accent-soft);
+  box-shadow: -10px 0 0 var(--reader-accent-soft), 10px 0 0 var(--reader-accent-soft);
+  border-radius: 2px;
+}
+
+.reader-report-chapter {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+.reader-report-chapter button {
+  border: 0;
+  background: none;
+  color: var(--reader-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.reader-report-chapter button:hover { color: var(--reader-accent); }
+
+.report-dialog {
+  width: min(480px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--reader-line-strong);
+  border-radius: 8px;
+  background: var(--reader-panel);
+  color: var(--reader-text);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+.report-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+
+.report-dialog[open] { margin: auto; }
+
+.report-dialog [hidden] { display: none !important; }
+
+.report-dialog form {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px 20px;
+}
+
+.report-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.report-dialog-head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.report-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--reader-muted);
+  cursor: pointer;
+}
+
+.report-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.report-quote {
+  margin: 0;
+  max-height: 8.5em;
+  overflow: auto;
+  padding: 10px 12px;
+  border-left: 3px solid var(--reader-accent);
+  background: var(--reader-bg-soft);
+  font-family: "Literata", Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.report-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.report-types legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.report-types label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.report-types input {
+  margin-top: 2px;
+  accent-color: var(--reader-accent);
+}
+
+.report-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.report-field em {
+  color: var(--reader-accent);
+  font-style: normal;
+}
+
+.report-field input,
+.report-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--reader-line-strong);
+  border-radius: 4px;
+  background: var(--reader-paper);
+  color: var(--reader-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.report-field input:focus,
+.report-field textarea:focus {
+  outline: 2px solid var(--reader-accent);
+  outline-offset: 1px;
+}
+
+.report-status {
+  min-height: 1.2em;
+  margin: -6px 0 0;
+  font-size: 0.875rem;
+  color: var(--reader-muted);
+}
+
+.report-status.is-error { color: #c0392b; }
+.report-status.is-success { color: #2e7d4f; }
+
+.report-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.report-actions button {
+  padding: 9px 16px;
+  border: 1px solid var(--reader-line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--reader-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.report-actions .report-submit {
+  border-color: var(--reader-accent);
+  background: var(--reader-accent);
+  color: #fff;
+}
+
+.report-actions button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+@media (max-width: 520px) {
+  .report-types { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reader-v2 *,
   .reader-v2 *::before,
   .reader-v2 *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* chống copy */
+.reader-protected #content,
+.reader-protected #content * {
+  -webkit-touch-callout: none;
+}
+
+.reader-protected #content img {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* mức strict: tắt bôi đen */
+.reader-no-select #content,
+.reader-no-select #readerChapterTitle {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.reader-protect-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--reader-text);
+  color: var(--reader-bg);
+  font-size: 0.875rem;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.reader-protect-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* In trang: ẩn nội dung truyện */
+@media print {
+  #content,
+  .chapter-hero,
+  .reader-end-nav,
+  .reader-report-chapter {
+    display: none !important;
+  }
+
+  body::after {
+    content: "Vui lòng đọc truyện trực tuyến tại Thư Viện Truyện.";
+    display: block;
+    padding: 40px;
+    font-size: 16pt;
+    text-align: center;
   }
 }

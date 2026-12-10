@@ -9,7 +9,7 @@
     <script src="assets/js/theme.js"></script>
     <link rel="stylesheet" href="assets/css/style.css?v=20261029-vietnamese-font-1">
     <link rel="stylesheet" href="assets/css/admin.css?v=20261026-genres">
-    <link rel="stylesheet" href="assets/css/admin-studio.css?v=20261031-admin-cover-actions-1">
+    <link rel="stylesheet" href="assets/css/admin-studio.css?v=20261210-report-1">
     <link rel="stylesheet" href="assets/css/theme.css">
 </head>
 
@@ -102,7 +102,7 @@
                         <span class="studio-mode-icon" aria-hidden="true">✦</span><span><strong>Sửa thông tin</strong><small>Tên, tác giả, thể loại, ảnh bìa</small></span><b aria-hidden="true">›</b>
                     </button>
                     <button class="studio-mode-button" type="button" data-studio-mode="chapter" aria-controls="singleChapterSection" aria-selected="false">
-                        <span class="studio-mode-icon" aria-hidden="true">✎</span><span><strong>Đăng chương</strong><small>Viết, sửa và tải lên</small></span><b aria-hidden="true">›</b>
+                        <span class="studio-mode-icon" aria-hidden="true">✎</span><span><strong>Đăng chương <em id="reportBadge" class="studio-report-badge" hidden>0</em></strong><small>Viết, sửa và tải lên</small></span><b aria-hidden="true">›</b>
                     </button>
                 </nav>
 
@@ -302,6 +302,15 @@
                         <button id="suggestNextChapter" class="studio-inline-button" type="button">Chương tiếp theo</button>
                     </div>
 
+                    <section id="chapterReportsPanel" class="studio-reports" aria-labelledby="chapterReportsTitle" hidden>
+                        <header class="studio-reports-head">
+                            <h3 id="chapterReportsTitle">Báo cáo từ người đọc <span id="chapterReportsCount"></span></h3>
+                            <button id="refreshReportsButton" type="button" class="studio-inline-button">Tải lại</button>
+                        </header>
+                        <p id="chapterReportsHint" class="studio-reports-hint"></p>
+                        <ol id="chapterReportsList" class="studio-reports-list"></ol>
+                    </section>
+
                     <div class="studio-editor-card" id="studioEditorCard">
                         <div class="studio-editor-toolbar">
                             <span><b id="chapterWordCount">0 từ</b><i aria-hidden="true"></i><b id="chapterReadingTime">0 phút đọc</b></span>
@@ -336,5 +345,6 @@
 
     <script src="assets/js/admin.js?v=20261029-chapter-count"></script>
     <script src="assets/js/admin-studio.js?v=20261031-admin-cover-actions-1"></script>
+    <script src="assets/js/admin-reports.js?v=20261210-1"></script>
 </body>
 </html>

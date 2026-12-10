@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/css/reader-upgrades.css?v=20261029-search-layout-2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="assets/css/ink-reader.css?v=20261208-ink-1">
+  <link rel="stylesheet" href="assets/css/ink-reader.css?v=20261210-report-1">
 </head>
 
 <body class="reader-page reader-v2" data-reader-theme="dark">
@@ -122,6 +122,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </nav>
+    <p class="reader-report-chapter">
+      <button id="reportChapterButton" type="button">Báo lỗi chương này</button>
+    </p>
     </div>
   </article>
 </main>
@@ -428,14 +431,59 @@
 <div id="readerSelectionTools" class="reader-selection-tools" role="toolbar" aria-label="Công cụ đoạn văn" hidden>
   <button type="button" data-annotation-action="highlight">Đánh dấu</button>
   <button type="button" data-annotation-action="note">Ghi chú</button>
+  <button type="button" data-report-action="selection">Báo lỗi</button>
 </div>
 
 <div id="readerBrightnessOverlay" class="reader-brightness-overlay" aria-hidden="true"></div>
+
+<dialog id="reportDialog" class="report-dialog" aria-labelledby="reportDialogTitle">
+  <form id="reportForm" method="dialog">
+    <header class="report-dialog-head">
+      <h2 id="reportDialogTitle">Báo lỗi</h2>
+      <button type="button" class="report-close" data-report-close aria-label="Đóng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <blockquote id="reportQuote" class="report-quote" hidden></blockquote>
+
+    <fieldset class="report-types">
+      <legend>Vấn đề là gì?</legend>
+      <label><input type="radio" name="type" value="typo" checked> Lỗi chính tả, sai từ</label>
+      <label><input type="radio" name="type" value="translation"> Dịch sai, câu khó hiểu</label>
+      <label><input type="radio" name="type" value="missing"> Thiếu đoạn, bị cắt</label>
+      <label><input type="radio" name="type" value="duplicate"> Đoạn bị lặp</label>
+      <label><input type="radio" name="type" value="wrong-chapter"> Sai chương, sai tên chương</label>
+      <label><input type="radio" name="type" value="image"> Ảnh lỗi</label>
+      <label><input type="radio" name="type" value="format"> Lỗi trình bày, ký tự lạ</label>
+      <label><input type="radio" name="type" value="other"> Khác</label>
+    </fieldset>
+
+    <label class="report-field" id="reportSuggestionField">
+      <span>Sửa thành (không bắt buộc)</span>
+      <input id="reportSuggestion" name="suggestion" type="text" maxlength="600" autocomplete="off">
+    </label>
+
+    <label class="report-field">
+      <span>Mô tả thêm <em id="reportNoteRequired" hidden>(bắt buộc)</em></span>
+      <textarea id="reportNote" name="note" rows="3" maxlength="1000"></textarea>
+    </label>
+
+    <p id="reportStatus" class="report-status" role="status" aria-live="polite"></p>
+
+    <footer class="report-actions">
+      <button type="button" data-report-close>Hủy</button>
+      <button type="submit" id="reportSubmit" class="report-submit">Gửi báo cáo</button>
+    </footer>
+  </form>
+</dialog>
 
   <script src="assets/js/data-source.js?v=20261021-r2"></script>
   <script src="assets/js/sync-client.js?v=20261029-sync-1"></script>
   <script src="assets/js/script.js?v=20261208-ink-1"></script>
   <script src="assets/js/reader-experience.js?v=20261208-ink-1"></script>
+  <script src="assets/js/reader-report.js?v=20261210-1"></script>
+  <script src="assets/js/reader-protect.js?v=20261210-1"></script>
 <button id="scrollTopBtn" class="scroll-top" type="button" title="Lên đầu trang" aria-label="Lên đầu trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </body>
 </html>
